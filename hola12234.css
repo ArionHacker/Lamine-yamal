@@ -1,0 +1,228 @@
+/* --- Variables de diseño y fuentes --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;700&display=swap');
+
+:root {
+    --color-black-base: #0A0A0A;
+    --color-black-light: #1A1A1A;
+    --color-gold-light: #DAA520;
+    --color-gold-dark: #A67C00;
+    --color-text-primary: #EAEAEA;
+    --color-text-secondary: #B0B0B0;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --transition-speed: 0.4s;
+    --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.4);
+    --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* --- Estilos Base y Tipografía --- */
+body {
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-black-base);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+h1, h2 {
+    font-family: var(--font-heading);
+    color: var(--color-gold-light);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    letter-spacing: 0.2rem;
+    text-shadow: 2px 2px 5px var(--color-gold-dark);
+}
+
+h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-shadow: 1px 1px 3px var(--color-black-base);
+}
+
+p {
+    font-size: 1.1rem;
+    color: var(--color-text-secondary);
+}
+
+strong {
+    color: var(--color-gold-light);
+}
+
+/* --- Header & Hero Section --- */
+.hero {
+    /* La URL de la imagen que proporcionaste */
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://assets-us-01.kc-usercontent.com/31dbcbc6-da4c-0033-328a-d7621d0fa726/6628ebfe-46b6-407c-96e5-268ba06f9d6f/2025-05-11T145210Z_498537474_UP1EL5B15AW6G_RTRMADP_3_SOCCER-SPAIN-BAR-RMA-REPORT.JPG?ver=03-06-2025?w=3840&q=75') no-repeat center center/cover;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    border-bottom: 5px solid var(--color-gold-light);
+    animation: fadeIn 2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content {
+    padding: 2rem;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 3px var(--color-black-base);
+}
+
+/* --- Secciones Principales --- */
+section {
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.section-intro {
+    background-color: var(--color-black-light);
+    border-bottom: 3px solid var(--color-gold-dark);
+}
+
+.intro-text {
+    font-size: 1.2rem;
+    max-width: 900px;
+    margin: 0 auto 2rem auto;
+    line-height: 1.8;
+    color: var(--color-text-primary);
+}
+
+/* --- Galería de Imágenes --- */
+.section-gallery {
+    background-color: var(--color-black-base);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 3px solid var(--color-gold-dark);
+    box-shadow: var(--shadow-light);
+    transition: transform var(--transition-speed) ease-in-out, box-shadow var(--transition-speed) ease-in-out;
+    cursor: pointer;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: filter var(--transition-speed) ease-in-out;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: var(--shadow-heavy);
+    border-color: var(--color-gold-light);
+}
+
+.gallery-item:hover .gallery-img {
+    filter: brightness(0.7);
+}
+
+.overlay-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: var(--color-gold-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+    box-sizing: border-box;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity var(--transition-speed) ease-in-out, transform var(--transition-speed) ease-in-out;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.gallery-item:hover .overlay-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Secciones de Citas --- */
+.section-quotes {
+    background-color: var(--color-black-light);
+    border-top: 3px solid var(--color-gold-dark);
+}
+
+.quote-card {
+    background-color: var(--color-black-base);
+    border-left: 5px solid var(--color-gold-light);
+    padding: 1.5rem;
+    margin: 1.5rem auto;
+    max-width: 700px;
+    text-align: left;
+    box-shadow: var(--shadow-light);
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.quote-card p {
+    font-style: italic;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-secondary);
+}
+
+.quote-card span {
+    display: block;
+    text-align: right;
+    font-weight: bold;
+    color: var(--color-gold-dark);
+    font-size: 1rem;
+}
+
+.quote-card:hover {
+    background-color: var(--color-black-light);
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--color-gold-dark);
+    color: var(--color-black-base);
+    text-align: center;
+    padding: 2rem 0;
+    font-size: 0.9rem;
+    border-top: 5px solid var(--color-gold-light);
+}
+
+.footer p {
+    color: var(--color-black-base);
+    margin: 0;
+    font-weight: 700;
+}
